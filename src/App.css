@@ -126,6 +126,120 @@ body {
   text-align: center;
 }
 
+.finals {
+  max-width: 70rem;
+  margin: 0 auto 3rem;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  text-align: left;
+}
+
+.finals, .finals section {
+  scroll-margin-top: 5rem;
+}
+
+.finals-header, .finals h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.finals-header {
+  justify-content: space-between;
+  border-bottom: 2px solid #69dbde;
+  padding-bottom: 1rem;
+}
+
+.finals-header h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.finals-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+}
+
+.finals a, .finals-link {
+  color: #86edf0;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.finals h3 {
+  margin: 2rem 0 .8rem;
+  font-size: 1.55rem;
+}
+
+.finals h3 span {
+  color: #a8e8ea;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.finals-dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+.finals-dates article, .finals-notice {
+  padding: 1.15rem 1.3rem;
+  border-radius: .75rem;
+  background: #182b37;
+}
+
+.finals h4 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.finals p {
+  margin: .65rem 0 0;
+  line-height: 1.65;
+}
+
+.finals-date {
+  color: #86edf0;
+  font-weight: 700;
+}
+
+.finals-notice {
+  margin-top: 1rem;
+  border-inline-start: .25rem solid #69dbde;
+}
+
+.finals-roster table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: #14232d;
+}
+
+.finals-roster th, .finals-roster td {
+  padding: .7rem clamp(.5rem, 1.6vw, 1.2rem);
+  border-bottom: 1px solid #41525d;
+  overflow-wrap: anywhere;
+  text-align: left;
+  vertical-align: top;
+}
+
+.finals-roster thead th {
+  background: #23434d;
+  color: #bbf5f5;
+}
+
+.roster-team {
+  width: 32%;
+}
+
+.finals-roster .roster-priority {
+  width: 2.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .hero {
   padding: 100px 20px;
   animation: fadeIn 0.5s ease-in;
@@ -278,6 +392,11 @@ body {
 .tab-btn.active {
   background: #0ff;
   color: #000;
+}
+
+a.tab-btn {
+  box-sizing: border-box;
+  text-decoration: none;
 }
 
 #tabs-section h3 {
@@ -459,6 +578,22 @@ footer {
   text-align: left;
 }
 
+@media (max-width: 420px) {
+  .cards-row .section, .cards-row .card {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+  .awards {
+    padding: 1rem;
+  }
+  .awards-table th, .awards-table td {
+    padding: .5rem .35rem;
+  }
+  .cta .btn {
+    font-size: 1.15rem;
+  }
+}
+
 .workshop-card {
   background: #ffffff0f;
   padding: 30px;
@@ -611,9 +746,12 @@ footer {
 
 .sidebar-nav {
   position: fixed;
-  top: 50px;
+  top: 70px;
   left: 0;
   width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  gap: 0;
   background: #223b50;
   overflow: hidden;
   max-height: 0;
@@ -621,15 +759,19 @@ footer {
   z-index: 1500;
   display: flex;
   flex-direction: column;
+  flex-wrap: nowrap;
 }
 
 .sidebar-nav.open {
-  max-height: 500px;
+  max-height: calc(100dvh - 70px);
+  overflow-y: auto;
   transition: max-height 0.4s ease-in;
 }
 
 .sidebar-nav .tab-btn {
   width: 100%;
+  box-sizing: border-box;
+  flex: none;
   text-align: left;
   padding: 15px;
   border: none;
@@ -638,7 +780,7 @@ footer {
   font-size: 16px;
   cursor: pointer;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  margin-left: 10%;
+  margin: 0;
 }
 
 .sidebar-nav .tab-btn:hover {
