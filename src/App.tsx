@@ -243,7 +243,18 @@ const WorkshopSection = () => (
 
     <div className="info-box">
       <p>🕒 <b>時間：</b>2026/12/06 (日) 19:00–21:00</p>
-      <p>📍 <b>地點：</b>Google Meet 線上</p>
+      <p>
+        📍 <b>地點：</b>Google Meet 線上 (
+        <a
+          href="https://meet.google.com/zgh-mnuv-hgc"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: "#0ff", wordBreak: "break-all" }}
+        >
+          https://meet.google.com/zgh-mnuv-hgc
+        </a>
+        )
+      </p>
       <p>⚠️ <b>注意：</b>每隊須至少派員一人完成簽到，未到視同棄權</p>
     </div>
   </div>
