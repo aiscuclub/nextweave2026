@@ -106,9 +106,11 @@ nextweave2026/
     ├── main.tsx                   # React 進入點
     ├── App.tsx                    # 主頁面與各分頁區塊（時程、辦法、工作坊、獎金、公告…）
     ├── App.css / index.css        # 樣式
-    ├── data/eventData.ts          # 報名連結、簡章路徑、初賽截止時間、回顧照片清單
+    ├── data/eventData.ts          # 報名連結、簡章路徑、決賽繳件期限、回顧照片清單
+    ├── data/finalsRoster.ts       # 決賽正取名單、依遞補順位排列的備取名單
     ├── components/
-    │   ├── DeadlineCountdown.tsx  # 初賽截止倒數計時
+    │   ├── FinalsSection.tsx      # 決賽公告、名單與參賽須知
+    │   ├── DeadlineCountdown.tsx  # 決賽繳件倒數計時
     │   ├── PhotoCarousel2025.tsx  # 2025 回顧照片輪播
     │   └── LightboxModal.tsx      # 照片放大檢視
     └── assets/image/              # 主視覺、背景與單位 Logo
@@ -120,7 +122,7 @@ nextweave2026/
 
 | 想修改的內容 | 檔案位置 |
 | --- | --- |
-| 報名表單連結、初賽截止時間（倒數計時） | `src/data/eventData.ts` 的 `REGISTRATION_URL`、`PRELIM_DEADLINE` |
+| 報名表單連結、決賽繳件倒數時間 | `src/data/eventData.ts` 的 `REGISTRATION_URL`、`FINAL_SUBMISSION_DEADLINE` |
 | 重要時程 | `src/App.tsx` 的 `TimelineSection` |
 | 初賽／決賽說明、評分標準 | `src/App.tsx` 的 `Rules1Section` |
 | 決賽工作坊時間與地點 | `src/App.tsx` 的 `WorkshopSection` |
