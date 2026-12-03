@@ -2,7 +2,6 @@ import "./App.css";
 import { useState, useEffect } from "react";
 import { PhotoCarousel2025 } from "./components/PhotoCarousel2025";
 import { DeadlineCountdown } from "./components/DeadlineCountdown";
-import { FinalsSection } from "./components/FinalsSection";
 import {
   REGISTRATION_URL,
   RULES_PDF_URL,
@@ -48,8 +47,8 @@ const TimelineSection = () => (
       {[
         { date: "10/15", time: "", text: "開放報名" },
         { date: "11/30", time: "23:59", text: "報名與初賽檔案繳交截止" },
-        { date: "12/2", time: "", text: "原訂初賽結果通知" },
-        { date: "12/6", time: "19:00–21:00", text: "線上工作坊\n暨決賽說明會" },
+        { date: "12/2", time: "", text: "決賽入選名單公告\n（寄信通知）" },
+        { date: "12/6", time: "19:00", text: "競賽工作坊" },
         { date: "12/25", time: "23:59", text: "決賽資料繳件截止" },
         { date: "12/27", time: "13:00-19:00", text: "決賽暨頒獎典禮" },
       ].map((item, idx) => (
@@ -97,10 +96,10 @@ const Rules1Section = () => (
       <div className="section">
         <h4>一、流程</h4>
         <ul>
-          <li>初賽資料隨<a className="finals-link" href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer">線上報名表</a>繳交，報名現已截止。</li>
+          <li>請線上報名競賽時繳交初賽資料</li>
           <li>申請書截止日期為 11/30 23:59，檔案規範如最下面開啟文件</li>
           <li>主辦收到報名資料後即會回信通知</li>
-          <li>初賽結果已確認，請查閱<a className="finals-link" href="#finals">決賽公告與正備取名單</a>。</li>
+          <li>決賽公告時間：12/2 前寄信通知並公布名單</li>
         </ul>
         <p style={{ marginTop: "15px", fontSize: "1.2rem" }}>
           申請書格式與規範：
@@ -192,7 +191,7 @@ const Rules1Section = () => (
       <div className="card fade-in">
         <h4>一、說明會與工作坊參與</h4>
         <p style={{ marginBottom: "10px" }}>
-          每支正取隊伍須至少派一位成員出席 12/6 線上工作坊暨決賽說明會，並完成簽到及簽退。
+          入選決賽團隊須參與 12/6 線上工作坊（每隊須至少一人簽到出席）：
         </p>
         <ul>
           <li>實作技術支援（生成式 AI 工具、無程式工具、API 使用說明）</li>
@@ -201,8 +200,8 @@ const Rules1Section = () => (
         </ul>
         <h4 style={{ marginTop: "20px" }}>二、決賽提案</h4>
         <ol type="1" className="nested-list" style={{ paddingLeft: "20px" }}>
-          <li style={{ marginBottom: "6px" }}>12/25 23:59 前繳交決賽簡報（PPT）及展示成品。繳交方式於說明會說明。</li>
-          <li>12/27 現場口頭提案，以原型或影片展示成果，並接受評審提問。當日公布結果並頒獎。</li>
+          <li style={{ marginBottom: "6px" }}>繳件期限：12/25 23:59 前上傳決賽簡報及展示成品</li>
+          <li>現場展示：12/27 進行簡報提案與實際 Prototype 展示，並於決賽當日公布名次</li>
         </ol>
       </div>
 
@@ -237,15 +236,15 @@ const Rules1Section = () => (
 
 const WorkshopSection = () => (
   <div id="workshop" className="card workshop-card fade-in" style={{ width: "100%" }}>
-    <h3 className="card-title">競賽工作坊暨決賽線上說明會</h3>
+    <h3 className="card-title">🎤 決賽前工作坊</h3>
     <p className="card-subtitle">
-      生成式 AI 工具實作與法學議題講座後，主辦單位將說明決賽流程、評分標準、案例及作品繳交方式。
+      透過 <b>講座＋實作</b> 的混合型式，引導參賽者高效完成提案具象化，強化其 Demo 展示力與產品說服力
     </p>
 
     <div className="info-box">
       <p>🕒 <b>時間：</b>2026/12/06 (日) 19:00–21:00</p>
-      <p>辦理方式為 Google Meet 線上會議，請留意報名信箱的會議連結。</p>
-      <p>每支正取隊伍須至少一位成員出席，並完成簽到及簽退。若無法配合，請儘速回覆通知信。<a className="finals-link" href="#finals-guide">查看遞補規定</a></p>
+      <p>📍 <b>地點：</b>Google Meet 線上</p>
+      <p>⚠️ <b>注意：</b>每隊須至少派員一人完成簽到，未到視同棄權</p>
     </div>
   </div>
 );
@@ -308,11 +307,11 @@ const PrizeSection = () => (
 );
 
 const notifications = [
-  { date: "2026/12/03", text: "決賽正取名單與備取順位已公布，請至決賽公告確認隊名與作品。", href: "#finals" },
-  { date: "2026/12/03", text: "12/6（日）19:00–21:00 舉行線上工作坊暨決賽說明會。每支正取隊伍須至少一位成員出席並完成簽到及簽退。", href: "#finals-guide" },
   { date: "2026/10/15", text: "NextWave：AI法創黑客松正式開放線上報名！" },
   { date: "2026/10/15", text: "官方競賽簡章與線上提案書規範已開放查閱，請參賽隊伍詳閱規範。" },
   { date: "2026/10/15", text: "初賽企劃書繳件截止時間為 11/30 (一) 23:59，逾期不予受理。" },
+  { date: "2026/10/15", text: "決賽名單將於 12/2 (三) 公告並寄信通知入選團隊。" },
+  { date: "2026/10/15", text: "決賽增能工作坊將於 12/6 (日) 19:00 舉行，每隊須派代表簽到。" },
 ];
 
 const NotificationSection = () => (
@@ -333,9 +332,7 @@ const NotificationSection = () => (
         }}
       >
         <span style={{ fontSize: "1.2rem", fontWeight: "bold", marginRight: "10px" }}>{idx + 1}.</span>
-        <p style={{ flex: 1, fontSize: "1.3rem", margin: "0 10px" }}>
-          {item.href ? <a className="finals-link" href={item.href}>{item.text}</a> : item.text}
-        </p>
+        <p style={{ flex: 1, fontSize: "1.3rem", margin: "0 10px" }}>{item.text}</p>
         <span style={{ fontSize: "1rem", color: "#888" }}>{item.date}</span>
       </div>
     ))}
@@ -384,12 +381,6 @@ function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const isMobile = useIsMobile();
 
-  useEffect(() => {
-    // The browser can resolve a shared fragment before React mounts its target.
-    const target = window.location.hash.slice(1);
-    if (target) document.getElementById(target)?.scrollIntoView();
-  }, []);
-
   const scrollToTabs = () => {
     const tabsSection = document.getElementById("tabs-section");
     if (tabsSection) {
@@ -428,7 +419,13 @@ function App() {
             ，打造新世代法律科技解決方案！
           </p>
           <div className="buttons">
-            <a href="#finals" className="btn primary">查看決賽公告</a>
+            <a
+              href={REGISTRATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <button className="btn primary">立即報名</button>
+            </a>
             <a
               href={RULES_PDF_URL}
               target="_blank"
@@ -441,13 +438,13 @@ function App() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <button className="btn primary">初賽提案書規範</button>
+              <button className="btn primary">線上提案書規範</button>
             </a>
           </div>
         </section>
       </div>
 
-      <FinalsSection />
+      {/* 初賽截止倒數計時 */}
       <DeadlineCountdown />
 
       {/* 2025 精彩回顧照片輪播 */}
@@ -472,9 +469,6 @@ function App() {
         >
           <button
             className="sidebar-toggle"
-            aria-label={sidebarOpen ? "關閉導覽選單" : "開啟導覽選單"}
-            aria-expanded={sidebarOpen}
-            aria-controls="site-navigation"
             onClick={() => setSidebarOpen(!sidebarOpen)}
           >
             ☰
@@ -483,10 +477,9 @@ function App() {
       )}
 
       {/* 分頁標籤導覽列 */}
-      <nav id="site-navigation" aria-label="活動導覽" className={`tabs ${isMobile && sidebarOpen ? "sidebar-nav open" : ""}`}>
+      <section className={`tabs ${isMobile && sidebarOpen ? "sidebar-nav open" : ""}`}>
         {(!isMobile || sidebarOpen) && (
           <>
-            <a href="#finals" className="tab-btn" onClick={() => setSidebarOpen(false)}>決賽公告</a>
             {navItems.map((item) => (
               <button
                 key={item.id}
@@ -505,7 +498,7 @@ function App() {
             ))}
           </>
         )}
-      </nav>
+      </section>
 
       {/* 分頁內容 */}
       <section className="cards">
@@ -538,11 +531,23 @@ function App() {
 
       {/* Call to Action */}
       <section className="cta">
-        <h2>決賽聯絡窗口</h2>
-        <p>需要回報出席異動或詢問繳件方式，請回覆通知信，或聯絡東吳大學人工智慧應用社。</p>
+        <h2>立即加入，共創法律科技新未來！</h2>
+        <p>提交你的企劃書，挑戰創意與技術的極限。</p>
         <div className="buttons">
-          <a href="mailto:ai.scu.club@gmail.com" className="btn primary">ai.scu.club@gmail.com</a>
-          <a href="#finals" className="btn outline">查看決賽公告</a>
+          <a
+            href={REGISTRATION_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <button className="btn highlight">前往報名表單</button>
+          </a>
+          <a
+            href={PROPOSAL_HTML_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <button className="btn primary">線上提案書規範</button>
+          </a>
         </div>
       </section>
 
