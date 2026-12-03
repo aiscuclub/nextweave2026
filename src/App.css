@@ -128,7 +128,7 @@ body {
   text-align: center;
 }
 
-.cards, .countdown-wrapper, .photo-carousel-wrapper, .tabs:not(.sidebar-nav) {
+.cards, .finalists-wrapper, .photo-carousel-wrapper, .tabs:not(.sidebar-nav) {
   box-sizing: border-box;
   width: min(var(--content-width), calc(100% - var(--page-gutter) - var(--page-gutter)));
   margin-inline: auto;
@@ -598,8 +598,7 @@ footer {
 .hero-top {
   position: relative;
   aspect-ratio: 16 / 9;
-  max-height: 100svh;
-  background: #031323 url("./assets/image/hero.jpg") no-repeat center / contain;
+  background: #031323 url("./assets/image/hero.jpg") no-repeat center / cover;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -876,86 +875,60 @@ footer {
 }
 
 /* ==========================================================================
-   初賽截止倒數計時
+   決賽入選名單
    ========================================================================== */
 
-.countdown-title {
+.finalists-wrapper {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.finalists-title {
   font-size: clamp(1.55rem, 2.8vw, 2.3rem);
   font-weight: 800;
   color: cyan;
   margin: 0;
 }
 
-.countdown-subtitle {
+.finalists-subtitle {
   font-size: clamp(1rem, 1.45vw, 1.2rem);
   color: #cbd5e1;
   line-height: 1.6;
-  margin: .6rem 0 1rem;
+  margin: .6rem 0 1.25rem;
 }
 
-.countdown-grid {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  flex-wrap: wrap;
+.finalists-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 14px;
+  text-align: left;
 }
 
-.countdown-unit {
-  min-width: 130px;
-  padding: 20px 14px 16px;
+.finalist-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  gap: 6px;
+  padding: 16px 18px;
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(0, 255, 255, 0.25);
-  border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
-.countdown-value {
-  font-size: 3.6rem;
-  font-weight: 800;
-  line-height: 1;
-  color: #fff;
-  font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 18px rgba(0, 255, 255, 0.45);
-}
-
-.countdown-label {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: cyan;
-  letter-spacing: 2px;
-}
-
-.countdown-closed {
-  font-size: clamp(1rem, 1.6vw, 1.3rem);
-  line-height: 1.6;
-  margin: 0;
+.finalist-team {
+  font-size: 1.15rem;
   font-weight: 700;
-  color: #ff69b4;
+  color: cyan;
 }
 
-@media (max-width: 768px) {
-  .countdown-grid {
-    gap: 10px;
-    flex-wrap: nowrap;
-  }
-  .countdown-unit {
-    flex: 1;
-    min-width: 0;
-    padding: 14px 6px 12px;
-    border-radius: 14px;
-  }
-  .countdown-value {
-    font-size: 2.2rem;
-  }
-  .countdown-label {
-    font-size: 0.95rem;
-  }
+.finalist-project {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #e2e8f0;
 }
 
 .photo-carousel-wrapper {

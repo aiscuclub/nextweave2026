@@ -1,7 +1,7 @@
 import "./App.css";
 import { useState, useEffect } from "react";
 import { PhotoCarousel2025 } from "./components/PhotoCarousel2025";
-import { DeadlineCountdown } from "./components/DeadlineCountdown";
+import { FinalistsSection } from "./components/FinalistsSection";
 import {
   REGISTRATION_URL,
   RULES_PDF_URL,
@@ -72,7 +72,7 @@ const RulesSection = () => (
   <div id="rules" className="card fade-in">
     <h3>參賽資格</h3>
     <p style={{ marginTop: "30px" }}>
-      1. 參與對象：中華民國境內大專校院在學學生（大學及碩、博士生）
+      1. 參與對象：大專校院在學學生（大學及碩、博士生）
     </p>
     <p>2. 年齡限制：需滿 18 歲以上</p>
     <p>3. 組隊方式：每隊 2–5 人，可跨校、跨系組隊</p>
@@ -307,6 +307,7 @@ const PrizeSection = () => (
 );
 
 const notifications = [
+  { date: "2026/12/04", text: "已公告決賽名單，請各位入選參賽者至少推派一名參加說明會。" },
   { date: "2026/10/15", text: "NextWave：AI法創黑客松正式開放線上報名！" },
   { date: "2026/10/15", text: "官方競賽簡章與線上提案書規範已開放查閱，請參賽隊伍詳閱規範。" },
   { date: "2026/10/15", text: "初賽企劃書繳件截止時間為 11/30 (一) 23:59，逾期不予受理。" },
@@ -444,8 +445,8 @@ function App() {
         </section>
       </div>
 
-      {/* 初賽截止倒數計時 */}
-      <DeadlineCountdown />
+      {/* 決賽入選名單 */}
+      <FinalistsSection />
 
       {/* 2025 精彩回顧照片輪播 */}
       <PhotoCarousel2025 />
