@@ -925,6 +925,24 @@ footer {
   color: cyan;
 }
 
+.alternates-title {
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  color: cyan;
+  margin: clamp(1.75rem, 3vw, 2.5rem) 0 0;
+}
+
+.alternate-rank {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: #0b1120;
+  background: cyan;
+  vertical-align: 2px;
+}
+
 .finalist-project {
   font-size: 1rem;
   line-height: 1.5;
