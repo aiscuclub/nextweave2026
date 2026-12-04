@@ -36,6 +36,15 @@ export const FINALISTS: Finalist[] = [
   { team: "Lawgic", project: "捐前查一下" },
 ];
 
+// 備取名單（依備取順位 1～5 排列）
+export const ALTERNATES: Finalist[] = [
+  { team: "Nox Orbital Advisory", project: "學權羅盤" },
+  { team: "私事Law視", project: "LawMap 人生法律地圖" },
+  { team: "最後的傳說", project: "憑什麼：生活證據演練與可查證判決 AI" },
+  { team: "反證室 CounterProof Lab", project: "VerdictLens 判讀鏡：結合裁判經驗記憶與多代理人反證的判決理由比較系統" },
+  { team: "法力無編", project: "20 日不慌：AI 支付命令法律行動導航平台" },
+];
+
 // 2025 精彩回顧照片清單 (共 19 張優化代表照片)
 export interface RetrospectivePhoto {
   id: number;
